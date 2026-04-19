@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KELD Matrix Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D1B3E;--navy-mid:#152347;--navy-light:#1E3063;
+  --gold:#C9A84C;--gold-light:#E2C47A;
+  --gold-dim:rgba(201,168,76,0.18);--gold-border:rgba(201,168,76,0.28);
+  --white:#FFFFFF;--off-white:#F7F5F0;--light-bg:#F4F2ED;
+  --ink:#0D1B3E;--ink-muted:rgba(13,27,62,0.55);
+  --light-border:rgba(13,27,62,0.1);--light-gold-border:rgba(201,168,76,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);overflow-x:hidden;}
+
+/* NAV */
+.site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:stretch;
+  background:rgba(10,22,50,0.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--gold-border);height:62px;
+}
+.nav-brand{
+  display:flex;align-items:center;gap:0.7rem;
+  padding:0 2rem 0 2.5rem;border-right:1px solid var(--gold-border);flex-shrink:0;
+}
+.brand-mark{
+  width:32px;height:32px;border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.brand-mark svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.8;}
+.brand-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:600;letter-spacing:0.04em;color:var(--gold);white-space:nowrap;
+}
+.brand-text span{color:rgba(255,255,255,0.7);font-weight:400;}
+.nav-tabs{display:flex;align-items:stretch;flex:1;}
+.nav-tab{
+  display:flex;align-items:center;gap:0.6rem;padding:0 2rem;
+  font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);cursor:pointer;border:none;background:none;
+  border-right:1px solid rgba(201,168,76,0.1);
+  transition:all 0.22s;position:relative;white-space:nowrap;
+}
+.nav-tab:hover{color:rgba(255,255,255,0.75);background:rgba(201,168,76,0.04);}
+.nav-tab.active{color:var(--gold);background:rgba(201,168,76,0.06);}
+.nav-tab.active::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);
+}
+.tab-num{font-family:'Cormorant Garamond',serif;font-size:0.9rem;color:inherit;opacity:0.5;}
+.nav-tag{
+  margin-left:auto;display:flex;align-items:center;padding:0 2rem;
+  font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.2);white-space:nowrap;
+}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:62px;}
+.page.active{display:block;}
+
+/* ══ SHARED DARK COMPONENTS ══ */
+.d-tag{
+  font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.d-tag::after{content:'';flex:1;max-width:80px;height:1px;background:var(--gold-border);}
+.d-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:500;line-height:1.15;
+  color:var(--white);margin-bottom:1.5rem;
+}
+.d-h2 em{font-style:italic;color:var(--gold);}
+.gold-rule{width:48px;height:2px;background:var(--gold);margin-bottom:1.8rem;}
+.d-body{font-size:0.9rem;line-height:1.92;color:rgba(255,255,255,0.55);margin-bottom:1.2rem;}
+
+/* ══ SHARED LIGHT COMPONENTS ══ */
+.l-tag{
+  font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.l-tag::after{content:'';flex:1;max-width:80px;height:1px;background:var(--light-gold-border);}
+.l-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:500;line-height:1.15;
+  color:var(--ink);margin-bottom:1rem;
+}
+.l-h2 em{font-style:italic;color:var(--gold);}
+.l-rule{width:48px;height:2px;background:var(--gold);margin:1.2rem 0 1.8rem;}
+.l-body{font-size:0.9rem;line-height:1.92;color:var(--ink-muted);margin-bottom:1.2rem;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+
+/* FOOTER */
+.site-footer{
+  padding: 2.5rem 0;
+  background: var(--navy);
+  border-top: 1px solid var(--gold-border);
+  text-align: center;
+}
+
+.site-footer .footer-content{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.f-brand{
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--gold);
+  text-align: center;
+}
+
+.f-sub{
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.22);
+  text-align: center;
+}
+
+.f-meta{
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.22);
+  text-align: center;
+  line-height: 1.7;
+}
+/* ════════════════════════════════
+   PAGE 1 — CONSULTING COMPANY
+   Source: Phase 2 (refined from Phase 1)
+════════════════════════════════ */
+#page-1{background:var(--navy);color:var(--white);}
+
+.p1-hero{
+  min-height:92vh;display:flex;align-items:center;
+  padding:5rem 5rem 4rem;position:relative;overflow:hidden;
+}
+.p1-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,0.055) 1px,transparent 1px);
+  background-size:72px 72px;
+}
+.p1-glow{
+  position:absolute;top:-180px;right:-100px;width:650px;height:650px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,0.09) 0%,transparent 68%);pointer-events:none;
+}
+.p1-hero-inner{
+  position:relative;display:grid;grid-template-columns:1fr auto;
+  gap:5rem;align-items:center;width:100%;max-width:1400px;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:1rem;
+  font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2rem;
+}
+.hero-eyebrow::before{content:'';width:36px;height:1px;background:var(--gold);}
+.p1-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,6.5vw,6rem);
+  font-weight:500;line-height:1.04;margin-bottom:1.5rem;letter-spacing:-0.01em;
+}
+.p1-title em{font-style:italic;color:var(--gold);}
+.p1-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:400;
+  color:rgba(255,255,255,0.55);line-height:1.3;margin-bottom:2rem;
+}
+.p1-tagline em{font-style:italic;color:var(--gold-light);}
+.p1-subtitle{
+  font-size:0.95rem;line-height:1.85;color:rgba(255,255,255,0.5);
+  max-width:500px;margin-bottom:3rem;
+}
+.hero-cta-row{display:flex;align-items:center;gap:1.5rem;}
+.btn-gold{
+  padding:0.85rem 2.4rem;background:var(--gold);color:var(--navy);
+  font-size:0.75rem;letter-spacing:0.13em;text-transform:uppercase;
+  font-weight:500;border:none;cursor:pointer;transition:background 0.2s;
+}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-outline{
+  padding:0.85rem 2rem;background:transparent;color:var(--gold);
+  font-size:0.75rem;letter-spacing:0.13em;text-transform:uppercase;
+  border:1px solid var(--gold-border);cursor:pointer;transition:all 0.2s;
+}
+.btn-outline:hover{background:var(--gold-dim);}
+.hero-stats-col{display:flex;flex-direction:column;gap:0;flex-shrink:0;}
+.stat-block{
+  padding:2rem 2.5rem;border:1px solid var(--gold-border);margin-bottom:-1px;
+  text-align:right;background:rgba(13,27,62,0.6);transition:background 0.2s;
+}
+.stat-block:hover{background:rgba(201,168,76,0.06);}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:600;color:var(--gold);line-height:1;display:block;
+}
+.stat-lbl{
+  font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);margin-top:0.35rem;display:block;
+}
+
+/* Mission / Vision / Positioning strip */
+.mvp-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--gold-border);margin-bottom:5rem;
+}
+.mvp-card{
+  background:var(--navy);padding:2.2rem 2rem;
+}
+.mvp-card .mc-label{
+  font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.8rem;display:block;
+}
+.mvp-card p{
+  font-size:0.87rem;line-height:1.78;color:rgba(255,255,255,0.58);
+}
+
+.p1-about{padding:0 5rem 6rem;background:var(--navy);}
+.p1-detail{padding:5rem;background:var(--navy-mid);}
+
+.mission-pull{
+  border-left:2px solid var(--gold);padding:1.5rem 1.8rem;
+  background:rgba(201,168,76,0.05);margin:2rem 0;
+}
+.mission-pull p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.18rem;line-height:1.72;font-style:italic;color:rgba(255,255,255,0.82);
+}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--gold-border);margin-top:0.5rem;}
+.svc-card{background:var(--navy-mid);padding:1.6rem 1.4rem;transition:background 0.2s;}
+.svc-card:hover{background:rgba(201,168,76,0.07);}
+.svc-icon{
+  width:34px;height:34px;border:1px solid var(--gold-border);
+  display:flex;align-items:center;justify-content:center;margin-bottom:1rem;
+}
+.svc-icon svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.6;}
+.svc-card h4{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;}
+.svc-card p{font-size:0.8rem;line-height:1.72;color:rgba(255,255,255,0.48);}
+.collab-box{margin-top:1.5rem;padding:1.4rem 1.6rem;border:1px solid var(--gold-border);background:rgba(201,168,76,0.03);}
+.collab-box .cl{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:0.6rem;}
+.collab-box p{font-size:0.82rem;line-height:1.78;color:rgba(255,255,255,0.5);}
+.bounds{border:1px solid rgba(255,255,255,0.07);padding:1.6rem;margin-top:2rem;}
+.bounds-head{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:1.1rem;}
+.b-item{
+  display:flex;align-items:flex-start;gap:0.8rem;
+  font-size:0.8rem;color:rgba(255,255,255,0.4);
+  padding:0.55rem 0;border-bottom:1px solid rgba(255,255,255,0.04);line-height:1.55;
+}
+.b-item:last-child{border-bottom:none;}
+.bx{color:rgba(201,168,76,0.45);flex-shrink:0;font-size:0.9rem;margin-top:0.05rem;}
+
+/* Target clients */
+.target-box{
+  margin-top:2rem;padding:1.6rem;
+  border:1px solid var(--gold-border);background:rgba(201,168,76,0.03);
+}
+.target-box .tb-label{
+  font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-bottom:0.6rem;display:block;
+}
+.target-box p{font-size:0.82rem;line-height:1.78;color:rgba(255,255,255,0.5);}
+
+/* ════════════════════════════════
+   PAGE 2 — CLIENT PROBLEM + STAKEHOLDERS
+   Source: Phase 1 (problem identification + empathy mapping)
+════════════════════════════════ */
+#page-2{background:var(--off-white);color:var(--ink);}
+.p2-problem{padding:6rem 5rem;background:var(--off-white);}
+.prob-cols{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.prob-statement{
+  background:var(--navy);padding:2.5rem;border-left:3px solid var(--gold);
+  position:relative;margin-top:2rem;
+}
+.prob-statement::before{
+  content:'\201C';position:absolute;top:-0.8rem;left:1.5rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:6rem;color:var(--gold);opacity:0.15;line-height:1;
+}
+.prob-statement p{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.78;color:rgba(255,255,255,0.88);}
+.prob-statement p strong{color:var(--gold);}
+.fact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--light-border);margin-top:2.5rem;}
+.fact-cell{background:var(--off-white);padding:1.4rem 1.2rem;text-align:center;}
+.fact-cell .fn{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;color:var(--navy);display:block;line-height:1;}
+.fact-cell .fl{font-size:0.68rem;color:var(--ink-muted);margin-top:0.4rem;line-height:1.45;display:block;}
+.factors-list{margin-top:0.5rem;}
+.factor{display:grid;grid-template-columns:32px 1fr;gap:1rem;align-items:start;padding:1.4rem 0;border-bottom:1px solid var(--light-border);}
+.factor:last-child{border-bottom:none;}
+.f-num{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);opacity:0.5;line-height:1;}
+.factor h4{font-size:0.82rem;font-weight:500;color:var(--ink);margin-bottom:0.35rem;letter-spacing:0.02em;}
+.factor p{font-size:0.8rem;line-height:1.72;color:var(--ink-muted);}
+
+/* Empathy mapping */
+.p2-empathy{padding:5rem;background:var(--light-bg);border-top:1px solid var(--light-border);}
+.emp-tabs{display:flex;gap:0;border-bottom:1px solid var(--light-border);}
+.emp-tab{
+  padding:0.9rem 2rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+  background:none;border:none;cursor:pointer;color:var(--ink-muted);position:relative;transition:color 0.2s;
+}
+.emp-tab.active{color:var(--navy);}
+.emp-tab.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--gold);}
+.emp-panel{display:none;padding-top:2.5rem;}
+.emp-panel.active{display:block;}
+.emp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--light-border);}
+.emp-quad{background:var(--off-white);padding:1.8rem 1.5rem;}
+.emp-quad h3{
+  font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.2rem;padding-bottom:0.7rem;
+  border-bottom:1px solid var(--light-gold-border);
+}
+.emp-pt{
+  font-size:0.82rem;line-height:1.68;color:var(--ink-muted);
+  padding:0.5rem 0 0.5rem 1.1rem;
+  border-bottom:1px solid rgba(13,27,62,0.05);position:relative;
+}
+.emp-pt:last-child{border-bottom:none;}
+.emp-pt::before{content:'›';position:absolute;left:0;color:var(--gold);font-size:0.9rem;top:0.48rem;}
+.scenario{margin-top:2rem;background:var(--navy);border-left:3px solid var(--gold);padding:2rem 2.2rem;}
+.scenario h4{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.scenario p{font-size:0.88rem;line-height:1.85;color:rgba(255,255,255,0.62);}
+.scenario p strong{color:rgba(255,255,255,0.88);}
+
+/* ════════════════════════════════
+   PAGE 3 — SOLUTION + VALUE PROPOSITION
+   Source: Phase 3 (built on Phase 1 problem + Phase 2 CSFs)
+════════════════════════════════ */
+#page-3{background:var(--off-white);color:var(--ink);}
+.p3-solution{padding:6rem 5rem;background:var(--off-white);}
+.sol-cols{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:2rem;}
+.sol-pull{
+  border-left:2px solid var(--gold);padding:1.5rem 1.8rem;
+  background:rgba(201,168,76,0.04);margin-bottom:1.8rem;
+}
+.sol-pull p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;line-height:1.75;color:var(--ink);
+}
+.sol-body{font-size:0.88rem;line-height:1.9;color:var(--ink-muted);margin-bottom:1.4rem;}
+
+.how-steps{display:flex;flex-direction:column;gap:0;margin-top:0.5rem;}
+.how-step{
+  display:grid;grid-template-columns:36px 1fr;gap:1rem;align-items:start;
+  padding:1.2rem 0;border-bottom:1px solid var(--light-border);
+}
+.how-step:last-child{border-bottom:none;}
+.hs-num{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);opacity:0.45;line-height:1;}
+.hs-body{font-size:0.82rem;line-height:1.72;color:var(--ink-muted);}
+.hs-body strong{color:var(--ink);font-weight:500;}
+
+.users-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--light-border);margin-top:2rem;}
+.user-card{background:var(--off-white);padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:0.9rem;}
+.user-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:0.35rem;}
+.user-card p{font-size:0.8rem;line-height:1.6;color:var(--ink-muted);}
+.user-card strong{font-size:0.78rem;font-weight:500;color:var(--ink);display:block;margin-bottom:0.2rem;}
+
+.proto-placeholder{
+  border:1px solid var(--light-gold-border);
+  padding:3rem 2.5rem;margin-top:2.5rem;
+  background:var(--white);position:relative;overflow:hidden;
+}
+.proto-ph-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);
+  background-size:36px 36px;
+}
+.proto-ph-inner{position:relative;}
+.proto-ph-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;}
+.proto-ph-icon{
+  width:44px;height:44px;border:1px solid var(--light-gold-border);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.proto-ph-icon svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.4;}
+.proto-ph-label{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);}
+.proto-ph-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;color:var(--ink);margin-top:0.2rem;}
+.proto-ph-text{font-size:0.85rem;line-height:1.8;color:var(--ink-muted);max-width:560px;margin-bottom:1.8rem;}
+.proto-link-slot{
+  display:flex;align-items:center;gap:0.8rem;
+  padding:0.9rem 1.2rem;
+  border:1px dashed rgba(201,168,76,0.4);background:rgba(201,168,76,0.03);
+}
+.proto-link-icon{width:28px;height:28px;border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.proto-link-icon svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:1.6;}
+.proto-link-text{font-size:0.78rem;color:rgba(13,27,62,0.38);font-style:italic;}
+.proto-link-text a{color:var(--gold);text-decoration:underline;font-style:normal;}
+
+/* Value prop */
+.p3-value{padding:5rem;background:var(--light-bg);border-top:1px solid var(--light-border);}
+.vp-cols{display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:start;margin-top:2.5rem;}
+.vp-pillars{display:flex;flex-direction:column;}
+.vp-pillar{display:grid;grid-template-columns:48px 1fr;gap:1.2rem;align-items:start;padding:1.6rem 0;border-bottom:1px solid var(--light-border);}
+.vp-pillar:last-child{border-bottom:none;}
+.vp-icon{width:44px;height:44px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.vp-icon svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+.vp-pillar h4{font-size:0.82rem;font-weight:500;color:var(--ink);margin-bottom:0.4rem;}
+.vp-pillar p{font-size:0.8rem;line-height:1.72;color:var(--ink-muted);}
+.vp-metric{display:inline-flex;align-items:center;gap:0.5rem;margin-top:0.6rem;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);}
+.vp-metric::before{content:'';width:16px;height:1px;background:var(--gold);}
+
+.kpi-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--light-border);margin-bottom:1.5rem;}
+.kpi-card{background:var(--navy);padding:1.4rem 1.6rem;}
+.kpi-card-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:0.5rem;}
+.kpi-label{font-size:0.72rem;color:rgba(255,255,255,0.45);letter-spacing:0.04em;}
+.kpi-value{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--gold-light);white-space:nowrap;}
+.kpi-desc{font-size:0.75rem;line-height:1.6;color:rgba(255,255,255,0.35);}
+
+.link-card{border:1px solid var(--light-gold-border);padding:2rem;background:var(--white);}
+.link-card h3{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--navy);margin-bottom:0.8rem;}
+.link-card p{font-size:0.83rem;line-height:1.7;color:var(--ink-muted);margin-bottom:1.5rem;}
+.link-slot{display:flex;align-items:center;gap:0.8rem;padding:0.9rem 1.2rem;border:1px dashed rgba(201,168,76,0.4);background:rgba(201,168,76,0.03);}
+.link-icon{width:28px;height:28px;border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.link-icon svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:1.6;}
+.link-text{font-size:0.78rem;color:rgba(13,27,62,0.35);font-style:italic;}
+.link-text a{color:var(--gold);text-decoration:underline;font-style:normal;}
+
+@media(max-width:960px){
+  .site-nav{flex-wrap:wrap;height:auto;}
+  .nav-brand{padding:1rem 1.5rem;}
+  .nav-tabs{flex-wrap:wrap;}
+  .nav-tab{padding:0.7rem 1.2rem;font-size:0.65rem;}
+  .nav-tag{display:none;}
+  .p1-hero,.p1-about,.p1-detail,.p2-problem,.p2-empathy,.p3-solution,.p3-value,.site-footer{padding-left:1.5rem;padding-right:1.5rem;}
+  .p1-hero-inner,.two-col,.prob-cols,.sol-cols,.vp-cols{grid-template-columns:1fr;}
+  .mvp-strip{grid-template-columns:1fr;}
+  .hero-stats-col{flex-direction:row;flex-wrap:wrap;}
+  .stat-block{flex:1;min-width:140px;}
+  .emp-grid{grid-template-columns:1fr 1fr;}
+  .svc-grid{grid-template-columns:1fr;}
+  .fact-row{grid-template-columns:1fr;}
+  .users-row{grid-template-columns:1fr;}
+  .site-footer{flex-direction:column;gap:1.2rem;text-align:center;}
+  .f-meta{text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24"><polygon points="12,2 22,19 2,19"/></svg>
+    </div>
+    <div class="brand-text">KELD <span>Matrix Consulting</span></div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage(1,this)">
+      <span class="tab-num">1</span>&nbsp; About KELD MC
+    </button>
+    <button class="nav-tab" onclick="showPage(2,this)">
+      <span class="tab-num">2</span>&nbsp; Client Problem &amp; Stakeholders
+    </button>
+    <button class="nav-tab" onclick="showPage(3,this)">
+      <span class="tab-num">3</span>&nbsp; Solution &amp; Value
+    </button>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 1 — CONSULTING COMPANY
+     Source: Phase 2, Section 6 (refined from Phase 1)
+     Covers: who we are, mission, vision, what we do,
+             what we do not do, positioning, target clients
+════════════════════════════════════════════ -->
+<div id="page-1" class="page active">
+
+  <!-- Hero -->
+  <div class="p1-hero">
+    <div class="p1-grid-bg"></div>
+    <div class="p1-glow"></div>
+    <div class="p1-hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+Governance Integration & Intelligence</div>
+        <h1 class="p1-title">KELD Matrix Consulting</h1>
+        <p class="p1-tagline">Bridging the gap between <em>mine-floor reality</em> and enterprise reporting</p>
+        <p class="p1-subtitle">We build governance intelligence systems for large-scale mining operations, connecting operational data to SAP without replacing existing investment or disrupting production.</p>
+        <div class="hero-cta-row">
+          <button class="btn-gold" onclick="showPage(2,document.querySelectorAll('.nav-tab')[1])">Explore the Problem</button>
+          <button class="btn-outline" onclick="showPage(3,document.querySelectorAll('.nav-tab')[2])">View Solution</button>
+        </div>
+      </div>
+      <div class="hero-stats-col">
+        <div class="stat-block">
+          <span class="stat-num">70%</span>
+          <span class="stat-lbl">of large miners cite<br>ERP fragmentation</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-num">30Mt</span>
+          <span class="stat-lbl">Kumba annual<br>iron ore output</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-num">R45M</span>
+          <span class="stat-lbl">single invoice,<br>four systems to verify</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mission / Vision / Positioning — Phase 2, Section 6 -->
+  <div style="padding:0 5rem;background:var(--navy);">
+    <div class="mvp-strip">
+      <div class="mvp-card">
+        <span class="mc-label">Mission</span>
+        <p>To improve the quality of governance and system integration in complex mining environments by strengthening the connection between operational data and reporting systems, when standardised ERP systems like SAP cannot automatically capture mine-specific cost classifications.</p>
+      </div>
+      <div class="mvp-card">
+        <span class="mc-label">Vision</span>
+        <p>To become a trusted partner for mining companies that need better alignment between operations, reporting, and control. We aim to be recognised for bridging the structural gap between SAP's standardised ERP logic and the mine-specific operational realities where safety and accountability are paramount.</p>
+      </div>
+      <div class="mvp-card">
+        <span class="mc-label">Strategic Positioning</span>
+        <p>KELD's approach is well-suited to Kumba because the problem is not a lack of digital systems, but a gap between operational realities and how those realities are reflected in reporting. Rather than proposing a full system overhaul, KELD adds an intelligence layer above existing infrastructure, reducing risk and protecting existing investment.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Who we are + What we build — Phase 2, Section 6 -->
+  <div class="p1-about">
+    <div class="two-col">
+
+      <!-- Who we are -->
+      <div>
+        <div class="d-tag">Who We Are</div>
+        <h2 class="d-h2">A governance firm built<br>for <em>complex mining</em></h2>
+        <div class="gold-rule"></div>
+        <div class="mission-pull">
+          <p>We improve the quality of governance and system integration in complex mining environments by strengthening the connection between operational data and reporting systems, when SAP cannot do it alone.</p>
+        </div>
+        <p class="d-body">KELD Matrix Consulting specialises in governance intelligence and digital integration for large mining operations. We build systems that connect mine-floor data with enterprise platforms like SAP, solving the structural gap between operational reality and financial reporting.</p>
+        <p class="d-body">Our architectural approach sits above existing ERP systems, never inside them. We add intelligence without adding disruption or replacing existing investment. We focus on large asset-intensive operations where safety requirements, procurement discipline, and sustainability accountability determine how governance systems must work.</p>
+        <div class="target-box">
+          <span class="tb-label">Target clients</span>
+          <p>Large mining organisations that operate across multiple sites, make use of contractor networks, and manage significant capital projects. These are environments where information is spread across different systems and where management depends on reliable, consolidated reporting to make decisions. We operate in a niche environment to ensure we offer an extremely specialised and high-quality service.</p>
+        </div>
+        <div class="bounds">
+          <div class="bounds-head">What we do not do</div>
+          <div class="b-item"><span class="bx">×</span>Replace or modify Kumba's existing SAP S/4HANA system</div>
+          <div class="b-item"><span class="bx">×</span>Offer mining engineering, geotechnical, or blasting services</div>
+          <div class="b-item"><span class="bx">×</span>Provide general cybersecurity or unrelated IT support</div>
+          <div class="b-item"><span class="bx">×</span>Oversee or manage systems externally after delivery</div>
+          <div class="b-item"><span class="bx">×</span>Serve junior or exploration-stage companies</div>
+        </div>
+      </div>
+
+      <!-- Core services -->
+      <div>
+        <div class="d-tag">Core Services</div>
+        <h2 class="d-h2">What we <em>build</em></h2>
+        <div class="gold-rule"></div>
+        <div class="svc-grid">
+          <div class="svc-card">
+            <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+            <h4>Integration Architecture</h4>
+            <p>An intelligence layer sitting above SAP, feeding real-time mine-level data into existing financial and compliance structures without altering SAP's core configuration.</p>
+          </div>
+          <div class="svc-card">
+            <div class="svc-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <h4>Real-Time Dashboards</h4>
+            <p>Live visibility over contractor billing, logistics performance, safety events, and capital expenditure, highlighting risks and exceptions before they become audit findings.</p>
+          </div>
+          <div class="svc-card">
+            <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+            <h4>Compliance Automation</h4>
+            <p>Automated generation of King V, JSE, and Mining Charter III scorecards from integrated operational and financial data, removing the need for manual scorecard consolidation.</p>
+          </div>
+          <div class="svc-card">
+            <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg></div>
+            <h4>Contractor Verification</h4>
+            <p>Real-time reconciliation of billing data against GPS-tracked attendance, procurement approvals, and milestone completion before payment is processed in SAP.</p>
+          </div>
+        </div>
+        <div class="collab-box">
+          <div class="cl">How we collaborate</div>
+          <p>The firm collaborates with client teams in high-risk environments by collecting private insights, analysing governance procedures, and implementing phased pilot programs that minimise operational disruption. Client teams retain complete control after delivery, and independence from KELD is built into every engagement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="f-brand">KELD Matrix Consulting</div>
+    <div class="f-sub">Governance · Integrity · Sustainability</div>
+    <div class="f-meta">
+      Prepared for Kumba Iron Ore · Anglo American Group<br>
+      2026
+    </div>
+  </div>
+</footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 2 — CLIENT PROBLEM + STAKEHOLDER INSIGHTS
+     Source: Phase 1 — system-level problem identification,
+             core problem statement, and empathy mapping
+════════════════════════════════════════════ -->
+<div id="page-2" class="page">
+
+  <!-- Client Problem — Phase 1, Section 3 + Section 5 -->
+  <div class="p2-problem">
+    <div class="prob-cols">
+      <div>
+        <div class="l-tag">01 — Client Problem</div>
+        <h2 class="l-h2">The Kumba <em>system gap</em></h2>
+        <div class="l-rule"></div>
+        <p class="l-body">Kumba Iron Ore operates two mines, a multi-billion rand capital project, a large contractor ecosystem, and a corridor-dependent supply chain, all while meeting JSE, King V, and Anglo American group reporting requirements. The complexity of running these simultaneously creates a real risk of fragmented data, poor cost visibility, and governance blind spots.</p>
+
+        <!-- Core Problem Statement — Phase 1, Section 5 -->
+        <div class="prob-statement">
+          <p>Kumba Iron Ore's <strong>SAP S/4HANA system</strong> is a standardised ERP platform and therefore not specific to the needs of mines. It cannot capture and classify mine-level operational data automatically. <strong>Manual reconciliation</strong> is therefore necessary, causing bottlenecks and untrustworthy data, negatively affecting governance and causing the deterioration of the value of Kumba — which supports the need for a governance built intelligence layer.</p>
+        </div>
+        <div class="fact-row">
+          <div class="fact-cell"><span class="fn">861km</span><span class="fl">Sishen–Saldanha<br>rail corridor</span></div>
+          <div class="fact-cell"><span class="fn">3–4</span><span class="fl">Days lost to month end<br>reconciliation</span></div>
+          <div class="fact-cell"><span class="fn">52%</span><span class="fl">Headline earnings<br>drop in 2023</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="l-tag">System-level factors</div>
+        <h2 class="l-h2">Why this problem <em>exists</em></h2>
+        <div class="l-rule"></div>
+        <div class="factors-list">
+          <div class="factor">
+            <div class="f-num">1</div>
+            <div>
+              <h4>SAP is standardised, not mine-specific</h4>
+              <p>Anglo American invested approximately $100M in SAP S/4HANA across 56 sites. It was configured for group-level reporting, not for the mine-floor cost classifications that Sishen and Kolomela require.</p>
+            </div>
+          </div>
+          <div class="factor">
+            <div class="f-num">2</div>
+            <div>
+              <h4>Manual processes create bottlenecks and data risk</h4>
+              <p>Because SAP cannot automatically capture mine-level data, finance teams must manually consolidate contractor billing, procurement approvals, and project tracking from separate platforms. This takes 3 to 4 days at month-end and introduces significant error risk.</p>
+            </div>
+          </div>
+          <div class="factor">
+            <div class="f-num">3</div>
+            <div>
+              <h4>The UHDMS project accelerates the problem</h4>
+              <p>The ultra-high dense media separation upgrade introduces rapidly multiplying cost streams, contractors, and capex or opex boundary decisions at Sishen, faster than any manual process can categorise them accurately.</p>
+            </div>
+          </div>
+          <div class="factor">
+            <div class="f-num">4</div>
+            <div>
+              <h4>Governance and audit exposure follows</h4>
+              <p>As a JSE-listed entity within Anglo American, inaccurate or delayed disclosures carry direct legal and reputational consequences under King V. The risk is unintentional, caused by architecture, not negligence.</p>
+            </div>
+          </div>
+          <div class="factor">
+            <div class="f-num">5</div>
+            <div>
+              <h4>The problem is publicly acknowledged</h4>
+              <p>Kumba's 2023 Integrated Annual Report identifies contractor management complexity as a board-level operational risk, confirming that the governance gap is recognised and that it requires a structural response.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stakeholder Insights — Phase 1, Section 4 (Empathy Mapping) -->
+  <div class="p2-empathy">
+    <div class="l-tag">02 — Stakeholder Insights</div>
+    <h2 class="l-h2">Who carries the <em>governance burden</em></h2>
+    <div class="l-rule"></div>
+    <p class="l-body" style="max-width:620px;">Two stakeholders bear this problem in fundamentally different ways. The Financial Controller sits inside the system and experiences it daily. The corporate investor sits outside and depends on its outputs. Both are exposed by the same architectural gap.</p>
+
+    <div class="emp-tabs">
+      <button class="emp-tab active" onclick="switchEmp('int',this)">Internal — Financial Controller, Sishen</button>
+      <button class="emp-tab" onclick="switchEmp('ext',this)">External — Corporate Investor, KIO</button>
+    </div>
+
+    <!-- Internal stakeholder — Phase 1, Section 4 -->
+    <div class="emp-panel active" id="emp-int">
+      <div class="emp-grid">
+        <div class="emp-quad">
+          <h3>Fears</h3>
+          <div class="emp-pt">Presenting a material variance she cannot trace back to a source transaction</div>
+          <div class="emp-pt">An audit revealing that a contractor overbilled Sishen due to undetectable patterns</div>
+          <div class="emp-pt">Month-end reports reaching Group Finance containing errors she had no power to prevent</div>
+        </div>
+        <div class="emp-quad">
+          <h3>Constraints &amp; Frustrations</h3>
+          <div class="emp-pt">Contractor billing, procurement approvals, and project tracking held in three separate platforms with no automatic reconciliation</div>
+          <div class="emp-pt">Month-end requiring 3 to 4 days of consolidation before analysis can even begin</div>
+          <div class="emp-pt">No single view of what has been spent, approved, or verified at any given point</div>
+        </div>
+        <div class="emp-quad">
+          <h3>Tries to Achieve</h3>
+          <div class="emp-pt">An accurate, real-time picture of all Rand spent across contracts and capital projects</div>
+          <div class="emp-pt">Ability to report to Group Finance with full confidence</div>
+          <div class="emp-pt">Time for strategic financial analysis rather than manual data consolidation</div>
+        </div>
+        <div class="emp-quad">
+          <h3>What Success Looks Like</h3>
+          <div class="emp-pt">A single trusted dashboard with real-time anomaly detection and audit-ready outputs</div>
+          <div class="emp-pt">Spending most of her time on strategic analysis rather than reconciliation</div>
+          <div class="emp-pt">Walking into a Governance Committee meeting and stating figures with full confidence</div>
+        </div>
+      </div>
+      <div class="scenario">
+        <h4>Illustrative scenario — month-end, Sishen Mine</h4>
+        <p>Sishen Mine is approaching month-end. The Financial Controller receives a <strong>R45 million contractor invoice</strong> for the UHDMS Ore Handling System Modification, involving subcontracting, change orders, and scope adjustments. To process it in SAP she must verify procurement approval, milestone completion, site progress data, and budget allocation, each held in a different system. She spends her Friday evening manually reconciling PDFs to spreadsheets, still uncertain whether anything will surface in an audit six months later. She cannot answer a simple question — <strong>is this invoice correct?</strong> — without touching four systems, making phone calls, and accepting a margin of doubt she has no power to eliminate.</p>
+      </div>
+    </div>
+
+    <!-- External stakeholder — Phase 1, Section 4 -->
+    <div class="emp-panel" id="emp-ext">
+      <div class="emp-grid">
+        <div class="emp-quad">
+          <h3>Fears</h3>
+          <div class="emp-pt">Manual data consolidation producing inaccurate financial statements</div>
+          <div class="emp-pt">Governance blind spots remaining undisclosed until an audit surfaces them</div>
+          <div class="emp-pt">Contractor over-billing eroding earnings without early detection</div>
+          <div class="emp-pt">A JSE compliance failure creating regulatory and reputational risk</div>
+        </div>
+        <div class="emp-quad">
+          <h3>Constraints &amp; Frustrations</h3>
+          <div class="emp-pt">Only sees SAP outputs, with no access to underlying mine-level transaction data</div>
+          <div class="emp-pt">Cannot independently verify whether reported figures reflect actual site transactions</div>
+          <div class="emp-pt">Heavily reliant on the audit opinion to validate management's representations</div>
+        </div>
+        <div class="emp-quad">
+          <h3>Tries to Achieve</h3>
+          <div class="emp-pt">Confident investment decisions based on reliable, auditable financial information</div>
+          <div class="emp-pt">Transparency on all material operational, financial, and supply chain risks</div>
+          <div class="emp-pt">Assurance that reported figures are traceable to verified source data</div>
+        </div>
+        <div class="emp-quad">
+          <h3>What Success Looks Like</h3>
+          <div class="emp-pt">Traceable, auditable data confirming strong governance and JSE regulatory compliance</div>
+          <div class="emp-pt">Financial statements that require no qualification, caveat, or restatement</div>
+          <div class="emp-pt">A system architecture that identifies risks early and protects capital value</div>
+        </div>
+      </div>
+      <div class="scenario">
+        <h4>Illustrative scenario — semi-annual results review</h4>
+        <p>Following Kumba's semi-annual results, a corporate investor reviews the integrated report ahead of a portfolio committee meeting where they must recommend whether to maintain, increase, or reduce their position in KIO. The report flags a <strong>R180 million contractor cost variance</strong> at Sishen. The external auditor has issued a qualified opinion on a subset of contractor billing records, noting that independent verification was not possible due to fragmented systems. The investor must make a <strong>capital allocation decision</strong> with limited confidence in the reliability of the figures before them, and no mechanism to verify what lies beneath the reported numbers.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-content">
+    <div class="f-brand">KELD Matrix Consulting</div>
+    <div class="f-sub">Governance · Integrity · Sustainability</div>
+    <div class="f-meta">
+      Prepared for Kumba Iron Ore · Anglo American Group<br>
+      2026
+    </div>
+  </div>
+</footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 3 — SOLUTION CONCEPT + VALUE PROPOSITION
+     Source: Phase 3 (built on Phase 1 problem +
+             Phase 2 CSFs and constraints)
+════════════════════════════════════════════ -->
+<div id="page-3" class="page">
+
+  <!-- Solution Concept — Phase 3, Derivative 3 -->
+  <div class="p3-solution">
+    <div class="l-tag">01 — Solution Concept</div>
+    <h2 class="l-h2">The governance <em>intelligence layer</em></h2>
+    <div class="l-rule"></div>
+
+    <div class="sol-cols">
+
+ <!-- LEFT SIDE -->
+  <div>
+    <div class="l-tag" style="margin-top:0;">What the solution is</div>
+
+    <div class="sol-pull">
+      <p>KELD Matrix Consulting proposes a Governance Intelligence Layer that sits above Kumba's existing SAP S/4HANA system and connects mine-level operational data to financial and governance reporting without replacing current infrastructure.</p>
+    </div>
+
+    <p class="sol-body">
+      At Sishen, where contractor complexity and the UHDMS project create the highest reporting pressure, the solution brings together procurement approvals, contractor attendance, milestone completion, invoice data, and project cost information into one traceable governance view. The system is designed for financial controllers, procurement managers, project managers, and governance decision-makers who require faster and more reliable decision support on whether costs are valid, correctly classified, and ready for reporting.
+    </p>
+
+    <p class="hs-body">
+      The solution is further supported by <strong>edge-computing nodes at site level</strong>, ensuring that operational data is captured and synchronised even in environments with limited connectivity.
+    </p>
+
+    <p class="hs-body">
+      In practice, the concept reduces reliance on manual reconciliation, improves visibility across contractor and capital project activity, and supports audit readiness by ensuring that key outputs are linked back to verified source data.
+    </p>
+
+<div class="l-tag" style="margin-top:2rem;">Key capabilities</div>
+
+<ul class="hs-body" style="padding-left:20px; margin-top:0.5rem;">
+  <li style="margin-bottom:12px;">
+    <strong>Data integration layer</strong><br>
+    Connects operational mine data directly to SAP without modifying the existing system architecture.
+  </li>
+
+  <li style="margin-bottom:12px;">
+    <strong>Real-time contractor verification</strong><br>
+    Matches attendance, approvals, and milestone completion to submitted invoices.
+  </li>
+
+  <li style="margin-bottom:12px;">
+    <strong>Automated capex and opex classification</strong><br>
+    Ensures accurate financial treatment of capital projects such as the UHDMS expansion.
+  </li>
+
+  <li style="margin-bottom:12px;">
+    <strong>Compliance and governance reporting</strong><br>
+    Generates audit-ready data trails aligned with King V, JSE, and emerging CBAM requirements.
+  </li>
+</ul>
+
+    <div class="l-tag" style="margin-top:2rem;">How it works</div>
+
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="hs-num">1</div>
+        <div class="hs-body">
+          <strong>Operational inputs are captured at site level</strong> and synchronised through edge-computing nodes into a governance layer that matches them against financial and reporting records already held in SAP.
+        </div>
+      </div>
+
+      <div class="how-step">
+        <div class="hs-num">2</div>
+        <div class="hs-body">
+          When a contractor invoice is submitted, the system checks whether <strong>the work was approved, the milestone was reached,</strong> whether attendance or site activity supports the claim, and whether the cost should be treated as capital or operational expenditure.
+        </div>
+      </div>
+
+      <div class="how-step">
+        <div class="hs-num">3</div>
+        <div class="hs-body">
+          If inconsistencies appear, <strong>the item is flagged for review</strong> before it enters final reporting, replacing the current process of discovering errors months later in an audit.
+        </div>
+      </div>
+
+      <div class="how-step">
+        <div class="hs-num">4</div>
+        <div class="hs-body">
+          This allows Kumba to move from <strong>delayed, manual verification</strong> to faster, traceable decision support, with all outputs linked back to verified source data.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div>
+    <div class="l-tag" style="margin-top:0;">Primary users</div>
+
+    <p class="sol-body" style="margin-bottom:1rem;">
+      The primary users are the Financial Controller at Sishen, procurement teams, project managers involved in capital workstreams, and governance or finance leaders who require reliable reporting outputs. These users interact with the solution differently, but all depend on the same core benefit: one trusted view of operational and financial truth.
+    </p>
+
+    <div class="users-row">
+      <div class="user-card">
+        <div class="user-dot"></div>
+        <div>
+          <strong>Financial Controller</strong>
+          <p>Requires traceable, audit-ready data at month-end and during capital billing cycles</p>
+        </div>
+      </div>
+
+      <div class="user-card">
+        <div class="user-dot"></div>
+        <div>
+          <strong>Procurement Teams</strong>
+          <p>Need verified approval and attendance records before invoices are processed in SAP</p>
+        </div>
+      </div>
+
+      <div class="user-card">
+        <div class="user-dot"></div>
+        <div>
+          <strong>Project Managers</strong>
+          <p>Responsible for milestone completion records and capex or opex classification accuracy</p>
+        </div>
+      </div>
+
+      <div class="user-card">
+        <div class="user-dot"></div>
+        <div>
+          <strong>Governance Leaders</strong>
+          <p>Depend on integrated, credible data to support board-level and JSE reporting obligations</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="l-tag" style="margin-top:2.5rem;">MVP prototype</div>
+
+    <div class="proto-placeholder">
+      <div class="proto-ph-grid"></div>
+      <div class="proto-ph-inner">
+        <div class="proto-ph-head">
+          <div class="proto-ph-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <div>
+            <div class="proto-ph-label">Prototype artefact</div>
+            <div class="proto-ph-title">Clickable MVP prototype</div>
+          </div>
+        </div>
+
+        <p class="proto-ph-text">
+          The prototype below provides a view of how the solution operates in practice, including user interaction, process flow, and the way governance value is created across contractor verification and reporting workflows.
+        </p>
+
+        <div class="proto-link-slot">
+          <div class="proto-link-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </div>
+          <span class="proto-link-text">
+            <a href="PASTE-LINK-HERE" target="_blank" rel="noopener noreferrer">View Solution Prototype</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+
+  <!-- Value Proposition — Phase 3, grounded in Phase 2 CSFs -->
+  <div class="p3-value">
+    <div class="l-tag">02 — Value Proposition</div>
+    <h2 class="l-h2">Measurable value in <em>operational terms</em></h2>
+    <div class="l-rule"></div>
+    <p class="l-body" style="max-width:640px;">KELD's value proposition is not based on generic efficiency claims, but on measurable improvements in control, reporting reliability, and decision speed. By reducing manual reconciliation, improving invoice traceability, and linking mine-level activity to financial reporting, the solution helps Kumba shorten month-end verification time, detect contractor anomalies earlier, improve confidence in capex and opex classification, and strengthen the audit trail behind governance reporting.</p>
+
+    <div class="vp-cols">
+      <div class="vp-pillars">
+
+        <!-- CSF 3 — Value Credibility -->
+        <div class="vp-pillar">
+          <div class="vp-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div>
+            <h4>Reduced manual reconciliation burden</h4>
+            <p>Finance teams at Sishen currently spend a significant proportion of working hours consolidating data across disconnected platforms. Automated integration reduces that burden, allowing more time for analysis and strategic decision-making at month-end and during UHDMS billing cycles.</p>
+            <div class="vp-metric">Reconciliation effort materially reduced for finance teams</div>
+          </div>
+        </div>
+
+        <!-- CSF 1 — Integration Discipline -->
+        <div class="vp-pillar">
+          <div class="vp-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div>
+            <h4>Improved invoice traceability and anomaly detection</h4>
+            <p>Invoices are matched against procurement approvals, site attendance, and milestone records before entering the reporting cycle. Items that do not reconcile are flagged for review earlier, reducing the risk of errors reaching final financial statements.</p>
+            <div class="vp-metric">Improved toward full source-to-report visibility</div>
+          </div>
+        </div>
+
+        <!-- CSF 4 — Governance Credibility -->
+        <div class="vp-pillar">
+          <div class="vp-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <div>
+            <h4>Strengthened governance reporting readiness</h4>
+            <p>Key reporting outputs are linked back to verified source data, supporting a more credible and auditable trail for King V, JSE, and Mining Charter III requirements. This supports Kumba's compliance posture without requiring a separate reporting workstream.</p>
+            <div class="vp-metric">Audit trail support embedded from design stage</div>
+          </div>
+        </div>
+
+        <!-- CSF 1 — Integration Discipline / Non-disruption -->
+        <div class="vp-pillar">
+          <div class="vp-icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <div>
+            <h4>No disruption to existing SAP investment</h4>
+            <p>The solution sits above the existing SAP S/4HANA environment and does not alter its configuration, require operational downtime, or compete with the investment Anglo American has already made across 56 sites. The architecture is additive, not invasive.</p>
+            <div class="vp-metric">SAP infrastructure left fully intact</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div>
+        <!-- KPI cards — Phase 3, grounded in Phase 2 CSFs and constraints -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-card-head">
+              <span class="kpi-label">Month end reconciliation time</span>
+              <span class="kpi-value">Toward near real-time</span>
+            </div>
+            <p class="kpi-desc">Reduced from 3 to 4 days of manual consolidation toward near real-time review support</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-head">
+              <span class="kpi-label">Invoice traceability</span>
+              <span class="kpi-value">Improved visibility</span>
+            </div>
+            <p class="kpi-desc">Improved source-to-report visibility across contractor and capital project costs</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-head">
+              <span class="kpi-label">Manual consolidation workload</span>
+              <span class="kpi-value">Reduced reliance </span>
+            </div>
+            <p class="kpi-desc">Reduced reliance on manual data-matching across disconnected systems</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-head">
+              <span class="kpi-label">Governance reporting readiness</span>
+              <span class="kpi-value">Improved</span>
+            </div>
+            <p class="kpi-desc">Improved audit-trail support aligned with King V, JSE, and Mining Charter III requirements</p>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card-head">
+              <span class="kpi-label">SAP disruption</span>
+              <span class="kpi-value">No expected disruption</span>
+            </div>
+            <p class="kpi-desc">Designed to operate without changes to existing SAP configuration or system downtime</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-content">
+    <div class="f-brand">KELD Matrix Consulting</div>
+    <div class="f-sub">Governance · Integrity · Sustainability</div>
+    <div class="f-meta">
+      Prepared for Kumba Iron Ore · Anglo American Group<br>
+      2026
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+function showPage(n,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+n).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function switchEmp(id,btn){
+  document.querySelectorAll('.emp-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.emp-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('emp-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
